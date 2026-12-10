@@ -1,0 +1,33 @@
+Ceniza y Corona — versión web (720p)
+============================================================
+
+Versión 2.0.0. Sitio estático generado por tools/build_web.py a partir
+del proyecto Ren'Py: motor web propio (HTML/CSS/JS, sin dependencias) y assets
+en WebP, Opus, WebM y WOFF2.
+
+PUBLICACIÓN
+  1. Sube el CONTENIDO de esta carpeta al directorio de tu hosting, por ejemplo
+     juegos/visualnovel/cenizaycorona/ en el repositorio de GitHub Pages.
+  2. Abre https://<tu-usuario>.github.io/juegos/visualnovel/cenizaycorona/
+
+Todas las rutas son relativas: funciona bajo cualquier subruta o dominio, y
+también abriendo index.html directamente desde el disco. No necesita backend,
+ni Node, ni cabeceras especiales (COOP/COEP no son necesarias).
+
+PRUEBA EN LOCAL
+  python3 -m http.server 8000 --directory <carpeta-padre>
+  y abre http://localhost:8000/cenizaycorona/
+
+DATOS DEL JUGADOR
+  Preferencias, progreso de la galería y partidas se guardan en localStorage
+  del navegador (por origen). Si no está disponible, el juego sigue en memoria.
+
+COMPATIBILIDAD
+  Chrome, Edge, Firefox y Safari recientes. Música Opus: Safari/iOS 18.4+.
+  Vídeos WebM: Safari 16+ / iOS 17.4+. El respaldo AAC/MP4 para versiones
+  antiguas se genera con --legacy-media (si se incluyó, hay .m4a y .mp4).
+  La música empieza tras el primer clic o tecla (política de autoplay).
+
+LICENCIAS
+  Tipografía Noto Sans JP: SIL Open Font License (assets/fonts/LICENSE-*.txt).
+  El resto del contenido es el del juego original.

@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0a0a0c">
+<meta name="description" content="Índice de Creaciones Vincegeratorix: todos los juegos y páginas.">
+<title>Creaciones Vincegeratorix — Juegos y páginas</title>
+<link rel="icon" type="image/png" href="games/visual-novel/cenizaycorona/720p/assets/favicon.png">
+<style>
+/* Índice del sitio. Misma estética que los juegos: fondo casi negro,
+   texto blanco y acento dorado #c9a26d. Sin dependencias y con rutas relativas.
+   Para añadir una entrada: copia una <article class="card"> (juego) o un <li> de
+   .pages (página) y cambia título, descripción y enlace. */
+
+:root {
+  --accent: #c9a26d;
+  --accent-dim: rgba(201, 162, 109, .35);
+  --accent-faint: rgba(201, 162, 109, .16);
+  --text: #ffffff;
+  --idle: #d8d8de;
+  --small: #b0b0ba;
+  --bg: #0a0a0c;
+  --panel: rgba(18, 18, 22, .92);
+  --btn: rgba(26, 26, 34, .88);
+  --btn-hover: rgba(46, 44, 54, .94);
+  --line: rgba(255, 255, 255, .08);
+  --font: "DejaVu Sans", "Segoe UI", system-ui, -apple-system, "Helvetica Neue", Arial, sans-serif;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; scroll-padding-top: 88px; background: var(--bg); }
+body {
+  min-height: 100vh;
+  display: flex; flex-direction: column;
+  font-family: var(--font); line-height: 1.6; color: var(--idle);
+  background:
+    radial-gradient(1100px 560px at 85% -10%, rgba(201, 162, 109, .12), transparent 60%),
+    var(--bg);
+  -webkit-font-smoothing: antialiased;
+  -webkit-tap-highlight-color: transparent;
+}
+img { display: block; max-width: 100%; }
+a { color: inherit; }
+a:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 2px; }
+main { flex: 1; }
+.wrap { width: min(1040px, 100% - 2 * clamp(20px, 5vw, 48px)); margin-inline: auto; }
+
+/* ------------------------------------------------------------------ cabecera */
+.site-header {
+  position: sticky; top: 0; z-index: 10;
+  background: rgba(10, 10, 12, .86);
+  backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);
+  border-bottom: 1px solid var(--line);
+}
+.site-header-row { display: flex; align-items: center; justify-content: space-between; gap: 16px; height: 64px; }
+.brand { font-weight: 700; letter-spacing: .02em; color: var(--text); text-decoration: none; }
+.site-nav { display: flex; gap: 4px; }
+.site-nav a {
+  padding: 8px 14px; border-radius: 4px;
+  font-size: .95rem; color: var(--small); text-decoration: none;
+  transition: color .15s, background .15s;
+}
+.site-nav a:hover, .site-nav a:focus-visible { color: #fff; background: rgba(255,255,255,.06); }
+
+/* --------------------------------------------------------------------- índice */
+.intro { padding: clamp(40px, 9vh, 88px) 0 clamp(8px, 2vh, 16px); }
+.eyebrow {
+  color: var(--accent); font-size: .8rem; font-weight: 700;
+  letter-spacing: .22em; text-transform: uppercase;
+}
+h1 {
+  margin: 8px 0 14px;
+  color: var(--text); font-size: clamp(2.1rem, 6vw, 3.5rem); line-height: 1.1; letter-spacing: .01em;
+}
+.lead { max-width: 58ch; color: var(--small); font-size: clamp(1rem, 2vw, 1.2rem); }
+
+/* ------------------------------------------------------------------ secciones */
+.section { padding-bottom: clamp(32px, 5vh, 56px); }
+.section > h2 {
+  display: flex; align-items: center; gap: 18px;
+  margin-bottom: 24px;
+  color: var(--text); font-size: clamp(1.35rem, 3vw, 1.75rem); font-weight: 700; letter-spacing: .04em;
+}
+.section > h2::after { content: ""; flex: 1; height: 1px; background: linear-gradient(90deg, var(--accent-dim), transparent); }
+.group + .group { margin-top: 44px; }
+.group > h3 {
+  margin-bottom: 16px;
+  color: var(--accent); font-size: .82rem; font-weight: 700;
+  letter-spacing: .2em; text-transform: uppercase;
+}
+/* Separador con rombo, como las tarjetas de título del juego. */
+.divider {
+  position: relative;
+  width: min(440px, 70%); height: 1px; margin: 0 auto clamp(32px, 5vh, 56px); border: 0;
+  background: linear-gradient(90deg, transparent, var(--accent) 50%, transparent);
+}
+.divider::after {
+  content: ""; position: absolute; left: 50%; top: 50%;
+  width: 7px; height: 7px; margin: -3.5px 0 0 -3.5px;
+  background: var(--accent); transform: rotate(45deg);
+}
+
+/* -------------------------------------------------------------------- tarjetas */
+.cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 340px), 1fr)); gap: 24px; }
+.card {
+  max-width: 440px;
+  display: flex; flex-direction: column;
+  background: var(--panel);
+  border: 1px solid var(--line); border-radius: 10px; overflow: hidden;
+  transition: border-color .2s, transform .2s, box-shadow .2s;
+}
+.card:hover {
+  border-color: var(--accent-dim);
+  transform: translateY(-3px);
+  box-shadow: 0 20px 50px rgba(0, 0, 0, .55);
+}
+.card-cover { display: block; aspect-ratio: 16 / 9; overflow: hidden; background: #000; }
+.card-cover img { width: 100%; height: 100%; object-fit: cover; transition: transform 1.2s ease; }
+.card:hover .card-cover img { transform: scale(1.06); }
+.card-body { flex: 1; display: flex; flex-direction: column; gap: 12px; padding: 20px 22px 22px; }
+.card-title { color: var(--text); font-size: 1.5rem; line-height: 1.2; }
+.card-title a { text-decoration: none; transition: color .15s; }
+.card-title a:hover { color: var(--accent); }
+.card-text { color: var(--small); font-size: .98rem; }
+.card-specs { display: grid; gap: 6px; font-size: .9rem; }
+.card-specs > div { display: flex; flex-wrap: wrap; gap: 2px 12px; }
+.card-specs dt { flex: 0 0 88px; color: var(--accent); }
+.card-specs dd { color: var(--idle); }
+.btn {
+  display: inline-block; align-self: flex-start; margin-top: auto;
+  padding: 10px 24px; border-radius: 4px;
+  color: var(--bg); background: var(--accent);
+  font-size: 1rem; font-weight: 700; text-align: center; text-decoration: none;
+  transition: background .16s, transform .16s;
+}
+.btn:hover, .btn:focus-visible { background: #dcb982; transform: translateY(-1px); }
+
+/* ---------------------------------------------------------------------- páginas */
+.pages { list-style: none; display: grid; gap: 10px; }
+.pages a {
+  display: flex; align-items: baseline; justify-content: space-between; gap: 16px;
+  padding: 14px 18px;
+  color: var(--idle); text-decoration: none;
+  background: var(--btn);
+  border: 1px solid transparent; border-left: 3px solid var(--accent-faint); border-radius: 4px;
+  transition: background .16s, border-color .16s;
+}
+.pages a:hover, .pages a:focus-visible { background: var(--btn-hover); border-left-color: var(--accent); }
+.page-name { flex: none; color: var(--text); font-weight: 700; }
+.pages a:hover .page-name { color: var(--accent); }
+.page-desc { color: var(--small); font-size: .9rem; text-align: right; }
+
+/* ----------------------------------------------------------------------- pie */
+.site-footer { border-top: 1px solid var(--line); padding: 28px 0 40px; color: var(--small); font-size: .9rem; }
+.site-footer a { color: var(--idle); text-decoration: none; border-bottom: 1px solid var(--accent-dim); }
+.site-footer a:hover { color: var(--accent); }
+
+@media (max-width: 480px) {
+  /* Sin sitio para marca y navegación en la misma fila: la navegación pasa abajo. */
+  .site-header-row { flex-wrap: wrap; height: auto; padding: 10px 0; }
+  .site-nav a { padding: 6px 10px; }
+}
+@media (max-width: 560px) {
+  .pages a { flex-direction: column; gap: 2px; }
+  .page-desc { text-align: left; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .card, .card-cover img, .btn { transition: none; }
+}
+</style>
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap site-header-row">
+    <a class="brand" href="index.html">Creaciones Vincegeratorix</a>
+    <nav class="site-nav" aria-label="Secciones del índice">
+      <a href="#juegos">Juegos</a>
+      <a href="#paginas">Páginas</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="intro">
+    <p class="eyebrow">Índice</p>
+    <h1>Juegos y páginas</h1>
+    <p class="lead">Todo lo publicado por Creaciones Vincegeratorix, reunido en un mismo lugar.</p>
+  </section>
+
+  <section id="juegos" class="section">
+    <h2>Juegos</h2>
+
+    <section id="novelas-visuales" class="group">
+      <h3>Novelas visuales</h3>
+
+      <div class="cards">
+        <article class="card" aria-labelledby="cenizaycorona-titulo">
+          <a class="card-cover" href="games/visual-novel/cenizaycorona/index.html" tabindex="-1" aria-hidden="true">
+            <img src="games/visual-novel/cenizaycorona/720p/assets/img/gui/main_menu_bg.webp" alt="" width="1280" height="720" loading="lazy" decoding="async">
+          </a>
+          <div class="card-body">
+            <h4 class="card-title" id="cenizaycorona-titulo">
+              <a href="games/visual-novel/cenizaycorona/index.html">Ceniza y Corona</a>
+            </h4>
+            <p class="card-text">Kazuki, un oficinista de Tokio que espera su ejecución, cruza el umbral hacia otro mundo. Novela visual isekai oscura con decisiones y múltiples finales.</p>
+            <dl class="card-specs">
+              <div><dt>Resolución</dt><dd>720p · 1080p</dd></div>
+              <div><dt>Idiomas</dt><dd>Español · <span lang="en">English</span> · <span lang="ja">日本語</span></dd></div>
+              <div><dt>Versión</dt><dd>2.0.0</dd></div>
+            </dl>
+            <a class="btn" href="games/visual-novel/cenizaycorona/index.html">Jugar</a>
+          </div>
+        </article>
+      </div>
+    </section>
+  </section>
+
+  <hr class="divider">
+
+  <section id="paginas" class="section">
+    <h2>Páginas</h2>
+
+    <section class="group">
+      <h3>Ceniza y Corona</h3>
+      <ul class="pages">
+        <li>
+          <a href="games/visual-novel/cenizaycorona/index.html">
+            <span class="page-name">Selección de resolución</span>
+            <span class="page-desc">Elige entre 720p y 1080p antes de empezar a jugar.</span>
+          </a>
+        </li>
+        <li>
+          <a href="games/visual-novel/cenizaycorona/720p/index.html">
+            <span class="page-name">Versión 720p</span>
+            <span class="page-desc">Acceso directo a la versión ligera.</span>
+          </a>
+        </li>
+        <li>
+          <a href="games/visual-novel/cenizaycorona/1080p/index.html">
+            <span class="page-name">Versión 1080p</span>
+            <span class="page-desc">Acceso directo a la versión en alta definición.</span>
+          </a>
+        </li>
+      </ul>
+    </section>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <p>© 2026 Creaciones Vincegeratorix · <a href="https://github.com/creaciones-vincegeratorix">GitHub</a></p>
+  </div>
+</footer>
+</body>
+</html>
